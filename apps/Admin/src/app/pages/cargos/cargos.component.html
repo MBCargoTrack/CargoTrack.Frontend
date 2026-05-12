@@ -1,0 +1,51 @@
+<div class="app-content-header">
+          <!--begin::Container-->
+          <div class="container-fluid">
+            <!--begin::Row-->
+            <div class="row">
+              <div class="col-sm-6">
+                <h3 class="mb-0">Çatdırılmalar</h3>
+              </div>
+              <div class="col-sm-6">
+                <ol class="breadcrumb float-sm-end">
+                  <li class="breadcrumb-item"><a routerLink="/">Ana səhifə</a></li>
+                  <li class="breadcrumb-item active" aria-current="page" routerLink="/cargos">Çatdırılmalar</li>
+                </ol>
+              </div>
+            </div>
+            <!--end::Row-->
+          </div>
+          <!--end::Container-->
+        </div>
+        <div class="app-content">
+            <flexi-grid 
+            [data]="data()!" 
+            [dataBinding]="true" 
+            [loading]="loading()"
+            [total]="total()!"
+            [showCaption]="true" 
+            captionTitle="Çatdırılma cədvəli"
+            (dataStateChange)="dataStateChange($event)"
+            >
+            <ng-template flexiGridCaptionCommandTemplate >
+              <flexi-button btnSize="medium" btnColor="primary" title="Əlavə et"  flexiTooltip btnIcon="add"/>
+            </ng-template>
+
+                <flexi-grid-column field="senderFullname" title="Göndərən adı"/>
+                <flexi-grid-column field="receiverFullname" title="Qəbul edən adı"/>
+                <flexi-grid-column field="deliveryAddressCity" title="Çatdırılma şəhəri"/>
+                <flexi-grid-column field="deliveryAddressDistrict" title="Çatdırılma rayonu"/>
+                <flexi-grid-column field="cargoTypeName" title="Karqo tipi"/>
+                <flexi-grid-column field="cargoStatusName" title="Karqo statusu"/>
+                <flexi-grid-column field="weight" title="Ağırlıq"/>
+                <flexi-grid-column field="createAt" title="Yaradılma tarixi" filterType="date" format="dd MMM yyyy"/>
+                <flexi-grid-column field="createUserName" title="Əlavə ed. istifadəçi" />
+                <flexi-grid-column field="updateUserName" title="Güncəlləyən istifadəçi" />
+                <flexi-grid-column field="updateAt" title="Güncəllənmə tarixi" filterType="date" format="dd MMM yyyy"/>
+                
+                <ng-template flexiGridColumnCommandTemplate let-item>
+                  <flexi-button btnSize="x-small" btnIcon="delete" btnColor="danger" title="Sil" flexiTooltip></flexi-button>
+                </ng-template> 
+            </flexi-grid>
+        </div>
+
